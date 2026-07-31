@@ -1,0 +1,139 @@
+.world-clock {
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  overflow-y: auto;
+  padding: 2rem;
+}
+
+.world-clock-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #222;
+}
+
+.world-clock-header h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.close-world-clock {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.close-world-clock:hover {
+  background: #1a1a1a;
+}
+
+.world-clock-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  gap: 2rem;
+  max-width: 1800px;
+  margin: 0 auto;
+}
+
+.world-clock-card {
+  background: linear-gradient(135deg, #0a0a0a 0%, #151515 100%);
+  border: 1px solid #222;
+  border-radius: 20px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.world-clock-card:hover {
+  border-color: #333;
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.city-name {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #fff;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.clock-display {
+  transform: scale(0.7);
+  transform-origin: center;
+}
+
+.timezone-info {
+  font-size: 0.9rem;
+  color: #666;
+  font-family: 'Courier New', monospace;
+}
+
+@media (max-width: 1400px) {
+  .world-clock-grid {
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .world-clock-grid {
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .clock-display {
+    transform: scale(0.6);
+  }
+}
+
+@media (max-width: 768px) {
+  .world-clock {
+    padding: 1.5rem;
+  }
+
+  .world-clock-header {
+    margin-bottom: 2rem;
+  }
+
+  .world-clock-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .world-clock-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .world-clock-card {
+    padding: 1.5rem;
+  }
+
+  .clock-display {
+    transform: scale(0.5);
+  }
+
+  .city-name {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .world-clock {
+    padding: 1rem;
+  }
+
+  .clock-display {
+    transform: scale(0.45);
+  }
+}
